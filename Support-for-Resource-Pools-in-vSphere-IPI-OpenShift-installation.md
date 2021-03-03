@@ -41,6 +41,8 @@ Build the binary
 
 The compiled binary can be found in `bin/openshift-install`. I suggest to symlink/copy it to your OpenShift installation directory and rename it so that it doesn't conflict with the original release binary.
 
+:v:
+
 ## TODO
 - further improvements
   * CLI wizard and pool discovery
