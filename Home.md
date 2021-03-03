@@ -1,0 +1,44 @@
+# Adding support for Resource Pools vSphere IPI OpenShift installation
+
+The [patch branch](https://github.com/styblope/installer/tree/release-4.7-rp) introduces basic IPI installer support for VMWare vSphere non-default resource pool. The current official installer only supports installation into the default (root) resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSpehre operation. The issue has been raised but official solution hasn't yet been outlined:
+
+https://bugzilla.redhat.com/show_bug.cgi?id=1852545  
+https://github.com/openshift/installer/issues/3921
+
+
+The provided patch is an outcome of an actual customer PoC and as such it has been tested in production vSpehere environment. The modification introduces new `platform.vsphere.resourcePool` configuration parameter in `install-config.yaml` where you can provide the non-default resource pool under which OpenShift should be installed. The target resource pool must be already exist in vSphere prior to the installation. The value is relative to the default resource pool path (i.e. it is appended to the default resource pool patch)
+
+| Parameter| Description | Values |
+| ---      | ---         | ---    |
+| `platform.vsphere.resourcePool` | The pool name relative to the default resource pool path. The value can include nested pools in the form `<parent pool>/<child pool>` | String |
+
+The new parameter is applied to the following components:
+- OVA template upload (govc api)
+- master nodes (terraform modification)
+- worker nodes (MachineSets)
+
+**Note:** At this point, the parameter is mandatory, so if you want to install to the default resource pool use the original OpenShift installer.
+
+The patch is based on [4.7 release branch](https://github.com/openshift/installer/tree/release-4.7) 
+
+## How to building the patched installer
+Clone the patch repo
+```sh
+git clone --single-branch -b release-4.7-rp https://github.com/styblope/installer.git
+```
+
+Apply the correct release image in the build rather than post-release by replace the `defaultReleaseImageOriginal` value in `pkg/asset/releaseimage/default.go` with `quay.io/openshift-release-dev/ocp-release@sha256:d74b1cfa81f8c9cc23336aee72d8ae9c9905e62c4874b071317a078c316f8a70`
+
+Build the binary
+```sh
+./hack/build.sh
+```
+
+The complied binary can be found in `bin/openshift-install`. I suggest to symlink/copy and rename it in your installation directory so that it doesn't conflict with the original relase binary.
+
+
+## Related resources:
+https://bugzilla.redhat.com/show_bug.cgi?id=1852545
+https://github.com/openshift/installer/issues/3921
+
+## TODO
