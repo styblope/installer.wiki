@@ -3,7 +3,7 @@ The [patch](https://github.com/styblope/installer/tree/release-4.7-rp) implement
 https://bugzilla.redhat.com/show_bug.cgi?id=1852545  
 https://github.com/openshift/installer/issues/3921
 
-The provided patch is an outcome of an actual customer PoC and as such it has been tested in production vSphere environment. The modification introduces new `platform.vsphere.resourcePool` configuration parameter in `install-config.yaml` where you can provide the non-default resource pool under which OpenShift should be installed. The target resource pool must already exist in vSphere prior to the installation. The value is relative to the default resource pool path (i.e. it is appended to the default resource pool path)
+The provided patch is an outcome of an actual customer PoC and as such it has been tested in production vSphere environment. The modification introduces new `platform.vsphere.resourcePool` configuration parameter in `install-config.yaml` which defines the non-default resource pool under which OpenShift should be installed. The target resource pool must already exist in vSphere prior to the installation. The value is relative to the default resource pool path (i.e. it is appended to the default resource pool path)
 
 | Parameter| Description | Values |
 | ---      | ---         | ---    |
