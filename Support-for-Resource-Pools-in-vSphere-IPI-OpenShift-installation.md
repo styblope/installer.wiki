@@ -1,10 +1,9 @@
-This [patch branch](https://github.com/styblope/installer/tree/release-4.7-rp) introduces basic IPI installer support for VMWare vSphere non-default resource pool. The current official installer only supports installation into the default (root) resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSpehre operation. The issue has been raised but official solution hasn't yet been outlined:
+This [patch branch](https://github.com/styblope/installer/tree/release-4.7-rp) introduces basic support for deployment in non-default resource pools using IPI installation on VMWare vSphere. The current official installer only supports installation into the default resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSphere operation. The issue has already been raised by other users but official solution hasn't yet been outlined:
 
 https://bugzilla.redhat.com/show_bug.cgi?id=1852545  
 https://github.com/openshift/installer/issues/3921
 
-
-The provided patch is an outcome of an actual customer PoC and as such it has been tested in production vSpehere environment. The modification introduces new `platform.vsphere.resourcePool` configuration parameter in `install-config.yaml` where you can provide the non-default resource pool under which OpenShift should be installed. The target resource pool must be already exist in vSphere prior to the installation. The value is relative to the default resource pool path (i.e. it is appended to the default resource pool patch)
+The provided patch is an outcome of an actual customer PoC and as such it has been tested in production vSphere environment. The modification introduces new `platform.vsphere.resourcePool` configuration parameter in `install-config.yaml` where you can provide the non-default resource pool under which OpenShift should be installed. The target resource pool must already exist in vSphere prior to the installation. The value is relative to the default resource pool path (i.e. it is appended to the default resource pool path)
 
 | Parameter| Description | Values |
 | ---      | ---         | ---    |
@@ -12,7 +11,7 @@ The provided patch is an outcome of an actual customer PoC and as such it has be
 
 The new parameter is applied to the following components:
 - OVA template upload (govc api)
-- master nodes (terraform modification)
+- master nodes (Terraform)
 - worker nodes (MachineSets)
 
 **Note:** At this point, the parameter is mandatory, so if you want to install to the default resource pool use the original OpenShift installer.
