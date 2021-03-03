@@ -43,12 +43,12 @@ The compiled binary can be found in `bin/openshift-install`. I suggest to symlin
 
 :v:
 
-## TODO
+## TODO (
 - further improvements
-  * CLI wizard and pool discovery
+  * CLI dialog and resource pools discovery
   * make the parameter optional
   * value validation
   * go tests
   * UPI support
-  * add documentation
+  * documentation
 - see if this can be proposed as PR to the upstream
