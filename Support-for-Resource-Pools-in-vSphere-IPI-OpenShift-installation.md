@@ -26,7 +26,13 @@ Clone the patch repo
 git clone --single-branch -b release-4.7-rp https://github.com/styblope/installer.git
 ```
 
-Apply the correct release image in the build rather than post-release by replace the `defaultReleaseImageOriginal` value in `pkg/asset/releaseimage/default.go` with `quay.io/openshift-release-dev/ocp-release@sha256:d74b1cfa81f8c9cc23336aee72d8ae9c9905e62c4874b071317a078c316f8a70`
+Apply the correct release image. It's a hack, so let's modify the source directly rather than using the default [post-compile replacement](https://github.com/styblope/installer/blob/04c587a90e9b433e5a4d356c6ce9a366831269b9/pkg/asset/releaseimage/default.go#L8):
+
+- Get the release image version from the original 4.7 installer
+```
+<your openshift install directory>/openshift-install version | awk '/release/ {print $3}'
+```
+- Edit `pkg/asset/releaseimage/default.go` and replace the [`defaultReleaseImageOriginal`](https://github.com/styblope/installer/blob/04c587a90e9b433e5a4d356c6ce9a366831269b9/pkg/asset/releaseimage/default.go#L23) value with the obtained release version.
 
 Build the binary
 ```sh
