@@ -1,4 +1,4 @@
-The [patch](https://github.com/styblope/installer/tree/release-4.7-rp) implements basic support for OpenShift deployment in non-default vSphere resource pools using IPI installation method. The current official installer only supports installation into the default resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSphere operation. The issue has already been raised by other users but official solution hasn't yet been outlined:
+The [patch](https://github.com/styblope/installer/tree/release-4.7-rp) implements basic support for OpenShift deployment in non-default [vSphere resource pools](https://docs.vmware.com/en/VMware-vSphere/6.5/com.vmware.vsphere.resmgmt.doc/GUID-60077B40-66FF-4625-934A-641703ED7601.html) using IPI installation method. The current official installer only supports installation into the default resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSphere operation. The issue has already been raised by other users but official solution hasn't yet been outlined:
 
 https://bugzilla.redhat.com/show_bug.cgi?id=1852545  
 https://github.com/openshift/installer/issues/3921
