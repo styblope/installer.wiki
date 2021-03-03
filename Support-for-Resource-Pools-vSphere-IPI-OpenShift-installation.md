@@ -19,7 +19,7 @@ The new parameter is applied to the following components:
 
 The patch is based on [4.7 release branch](https://github.com/openshift/installer/tree/release-4.7) 
 
-## How to building the patched installer
+## Building the patched installer
 Clone the patch repo
 ```sh
 git clone --single-branch -b release-4.7-rp https://github.com/styblope/installer.git
