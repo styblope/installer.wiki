@@ -18,6 +18,8 @@ The new parameter is applied to the following components:
 
 The patch is based on [4.7 release branch](https://github.com/openshift/installer/tree/release-4.7) 
 
+The modification between the upstream 4.7 release can be seen [here](https://github.com/openshift/installer/compare/release-4.7...styblope:release-4.7-rp)
+
 ## Building the patched installer
 Clone the patch repo
 ```sh
