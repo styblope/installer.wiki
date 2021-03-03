@@ -1,5 +1,3 @@
-# Adding support for Resource Pools vSphere IPI OpenShift installation
-
 The [patch branch](https://github.com/styblope/installer/tree/release-4.7-rp) introduces basic IPI installer support for VMWare vSphere non-default resource pool. The current official installer only supports installation into the default (root) resource pool which is a major obstacle for many customer use-cases such as multi-tenant vSpehre operation. The issue has been raised but official solution hasn't yet been outlined:
 
 https://bugzilla.redhat.com/show_bug.cgi?id=1852545  
