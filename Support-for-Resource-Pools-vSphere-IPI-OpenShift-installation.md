@@ -32,11 +32,14 @@ Build the binary
 ./hack/build.sh
 ```
 
-The complied binary can be found in `bin/openshift-install`. I suggest to symlink/copy and rename it in your installation directory so that it doesn't conflict with the original relase binary.
-
-
-## Related resources:
-https://bugzilla.redhat.com/show_bug.cgi?id=1852545
-https://github.com/openshift/installer/issues/3921
+The complied binary can be found in `bin/openshift-install`. I suggest to symlink/copy it to your OpenShift installation directory and rename it so that it doesn't conflict with the original release binary.
 
 ## TODO
+- further improvements
+  * CLI wizard and pool discovery
+  * make the parameter optional
+  * value validation
+  * go tests
+  * UPI support
+  * add documentation
+- see if this can be proposed as PR to the upstream
